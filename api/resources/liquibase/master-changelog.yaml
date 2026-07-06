@@ -7,3 +7,5 @@ databaseChangeLog:
       changes:
         - tagDatabase:
             tag: empty-db
+  - include:
+      file: changelogs/v1-changelog.yaml

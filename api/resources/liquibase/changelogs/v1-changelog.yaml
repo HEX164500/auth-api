@@ -1,0 +1,201 @@
+# yaml-language-server: $schema=https://www.schemastore.org/liquibase-3.2.json
+
+databaseChangeLog:
+  - changeSet:
+      id: create-tenants-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: tenants
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(64)
+                  constraints:
+                    unique: true
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: bool
+                  constraints:
+                    nullable: false
+  - changeSet:
+      id: create-users-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: username
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: password
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: bool
+                  constraints:
+                    nullable: false
+              - column:
+                  name: tenant_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk__tenant_users__tenant_id__tenants__id
+                    referencedTableName: tenants
+                    referencedColumnNames: id
+  - changeSet:
+      id: create-un__users__username__tenant_id-constraint
+      author: hex164500
+      changes:
+        - addUniqueConstraint:
+            tableName: users
+            columnNames: username, tenant_id
+            constraintName: un__tenant_users__username__tenant_id
+  
+  - changeSet:
+      id: create-roles-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: roles
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true  
+  - changeSet:
+      id: create-user_roles-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: user_roles
+            columns: 
+              - column:
+                  name: user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk__user_roles__user_id__users__id
+                    referencedTableName: users
+                    referencedColumnNames: id
+              - column:
+                  name: role_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk__user_roles__role_id__roles__id
+                    referencedTableName: roles
+                    referencedColumnNames: id
+  - changeSet:
+      id: create-add-primary_key_to_user_roles-table
+      author: hex164500
+      changes:
+        - addPrimaryKey:
+            tableName: user_roles
+            columnNames: user_id, role_id
+  
+  - changeSet:
+      id: create-admin_users-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: admin_users
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: username
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: password
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: enabled
+                  type: bool
+                  constraints:
+                    nullable: false
+  
+  - changeSet:
+      id: create-admin_roles-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: admin_roles
+            columns:
+              - column:
+                  name: id
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: name
+                  type: varchar(255)
+                  constraints:
+                    nullable: false
+                    unique: true  
+  - changeSet:
+      id: create-admin_user_roles-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: admin_user_roles
+            columns: 
+              - column:
+                  name: admin_user_id
+                  type: bigint
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk__admin_user_roles__admin_user_id__admin_users__id
+                    referencedTableName: admin_users
+                    referencedColumnNames: id
+              - column:
+                  name: admin_role_id
+                  type: int
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk__admin_user_roles__admin_role_id__admin_roles__id
+                    referencedTableName: admin_roles
+                    referencedColumnNames: id
+  - changeSet:
+      id: create-add-primary_key-to-admin_user_roles-table
+      author: hex164500
+      changes:
+        - addPrimaryKey:
+            tableName: admin_user_roles
+            columnNames: admin_user_id, admin_role_id
+  
