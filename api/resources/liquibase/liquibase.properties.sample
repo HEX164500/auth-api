@@ -1,0 +1,4 @@
+changeLogFile=master-changelog.yaml
+liquibase.command.url=jdbc:postgresql://127.0.0.1:5432/auth_api
+liquibase.command.username=postgres
+liquibase.command.password=postgres

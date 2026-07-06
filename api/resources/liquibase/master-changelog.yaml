@@ -1,0 +1,9 @@
+# yaml-language-server: $schema=https://www.schemastore.org/liquibase-3.2.json
+
+databaseChangeLog:
+  - changeSet:
+      id: tag-empty-db
+      author: hex164500
+      changes:
+        - tagDatabase:
+            tag: empty-db

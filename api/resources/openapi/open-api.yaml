@@ -4,13 +4,15 @@ info:
   title: auth-api
   version: "1.0"
 tags:
+  - name: login
   - name: admin
-  - name: user
+  - name: admin tenants management
+  - name: tenant users
 paths:
   /admin/login:
     post:
       tags:
-        - admin
+        - login
       requestBody:
         content:
           application/json:
@@ -29,7 +31,7 @@ paths:
       tags:
         - admin
       responses:
-        '200': 
+        '204': 
           description: Update the user
   /admin/users/{userId}:
     delete:
@@ -56,12 +58,85 @@ paths:
       tags:
         - admin
       responses:
-        '200':
+        '201':
           description: Create a new admin role
+  /admin/tenants:
+    get:
+      tags:
+        - admin tenants management
+      responses:
+        '200':
+          description: List existing tenants
+    post:
+      tags:
+        - admin tenants management
+      responses:
+        '201':
+          description: create a new tenant
+    put:
+      tags:
+        - admin tenants management
+      responses:
+        '204':
+          description: Update a tenant
+  /admin/tenant/roles:
+    get:
+      tags:
+        - admin tenants management
+      responses:
+        '200':
+          description: List tenant available roles
+    post:
+      tags:
+        - admin
+      responses:
+        '201':
+          description: Create a new tenant role
+  /admin/tenant/roles/{roleId}:
+    delete:
+      tags:
+        - admin tenants management
+      parameters:
+        - name: roleId
+          description: Role Id
+          required: true
+          in: path
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: List tenant available roles
+  /admin/tenant/{tenantName}/users:
+    get:
+      tags:
+        - admin tenants management
+      responses:
+        '200':
+          description: List specific tenant users
+    post:
+      tags:
+        - admin
+      responses:
+        '201':
+          description: Create a user in specified tenant
   /tenant/{tenantName}/login:
     post:
       tags:
-        - user
+        - login
+      parameters:
+        - name: tenantName
+          in: path
+          required: true
+          description: Tenant Name
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Sucessfull authentication response with token
+  /tenant/{tenantName}/users:
+    get:
+      tags:
+        - tenant users
       parameters:
         - name: tenantName
           in: path
@@ -71,8 +146,53 @@ paths:
             type: string
       responses:
         '200':
-          description: Sucessfull authentication response with token
-
+          description: List tenant users
+    post:
+      tags:
+        - tenant users
+      parameters:
+        - name: tenantName
+          in: path
+          required: true
+          description: Tenant Name
+          schema:
+            type: string
+      responses:
+        '201':
+          description: Create a new tenant user
+    put:
+      tags:
+        - tenant users
+      parameters:
+        - name: tenantName
+          in: path
+          required: true
+          description: Tenant Name
+          schema:
+            type: string
+      responses:
+        '204':
+          description: Update a new tenant user
+  /tenant/{tenantName}/{userId}:
+    parameters:
+      - name: tenantName
+        in: path
+        required: true
+        description: Tenant Name
+        schema:
+          type: string
+      - name: userId
+        in: path
+        required: true
+        description: User id
+        schema:
+          type: integer
+    delete:
+      tags:
+        - tenant users
+      responses:
+        '204':
+          description: Deleted the user
 
 
 
