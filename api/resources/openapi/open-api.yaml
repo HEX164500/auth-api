@@ -1,0 +1,84 @@
+# yaml-language-server: $schema=https://www.schemastore.org/openapi-3.X.json
+openapi: "3.0.0"
+info:
+  title: auth-api
+  version: "1.0"
+tags:
+  - name: admin
+  - name: user
+paths:
+  /admin/login:
+    post:
+      tags:
+        - admin
+      requestBody:
+        content:
+          application/json:
+            example: {}
+      responses:
+        '200':
+          description: Sucessfull login as admin user
+  /admin/users:
+    post:
+      tags:
+        - admin
+      responses:
+        '200':
+          description: Create a new admin user
+    put:
+      tags:
+        - admin
+      responses:
+        '200': 
+          description: Update the user
+  /admin/users/{userId}:
+    delete:
+      tags:
+        - admin
+      parameters:
+        - name: userId
+          description: User Id
+          required: true
+          in: path
+          schema:
+            type: integer
+      responses:
+        '200': 
+          description: Delete the user
+  /admin/roles:
+    get:
+      tags:
+        - admin
+      responses:
+        '200':
+          description: List current admin roles in the system
+    post:
+      tags:
+        - admin
+      responses:
+        '200':
+          description: Create a new admin role
+  /tenant/{tenantName}/login:
+    post:
+      tags:
+        - user
+      parameters:
+        - name: tenantName
+          in: path
+          required: true
+          description: Tenant Name
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Sucessfull authentication response with token
+
+
+
+
+
+
+
+
+
+
