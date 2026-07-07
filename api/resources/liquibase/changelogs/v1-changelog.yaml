@@ -198,4 +198,45 @@ databaseChangeLog:
         - addPrimaryKey:
             tableName: admin_user_roles
             columnNames: admin_user_id, admin_role_id
-  
+  - changeSet:
+      id: create-jwt_key_pairs-table
+      author: hex164500
+      changes:
+        - createTable:
+            tableName: key_pair_records
+            columns:
+              - column:
+                  name: id
+                  type: bigint
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: created_at
+                  type: datetime
+              - column:
+                  name: updated_at
+                  type: datetime
+              - column:
+                  name: deleted_at
+                  type: datetime
+              - column:
+                  name: private_key_pem
+                  type: text
+                  constraints:
+                    nullable: false
+              - column:
+                  name: public_key_pem
+                  type: text
+                  constraints:
+                    nullable: false
+
+  - changeSet:
+      id: create-un__admin_users__username-table
+      author: hex164500
+      changes:
+        - addUniqueConstraint:
+            tableName: admin_users
+            columnNames: username
+            constraintName: un__admin_users__username
